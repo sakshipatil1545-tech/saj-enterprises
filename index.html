@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAJ ENTERPRISES | Sales & Services</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter + Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <!-- AOS Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #f4f7fc;
+      color: #1e2b37;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* colors: green #2E7D32, white, dark grey #2C3E50 */
+    :root {
+      --primary: #2E7D32;
+      --primary-light: #4caf50;
+      --primary-soft: #e8f5e9;
+      --dark: #2C3E50;
+      --bg-light: #f0f4f8;
+      --shadow: 0 20px 30px -10px rgba(0,0,0,0.1), 0 8px 15px -6px rgba(0,0,0,0.05);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== REFINED NAVBAR ===== */
+    .navbar {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,40,20,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(46,125,50,0.15);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      box-shadow: 0 6px 12px rgba(46,125,50,0.2);
+      transition: 0.3s;
+    }
+    .logo-img:hover {
+      transform: scale(1.05) rotate(2deg);
+      box-shadow: 0 12px 20px rgba(46,125,50,0.3);
+    }
+
+    .logo-text h1 {
+      font-size: 1.7rem;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+    .logo-text span {
+      color: var(--primary);
+      font-weight: 600;
+      background: var(--primary-soft);
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    /* right side contact group */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-call, .btn-wa {
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+      border: none;
+      font-size: 0.95rem;
+    }
+    .btn-call {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-call:hover {
+      background: #1f5a22;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(46,125,50,0.35);
+    }
+    .btn-wa {
+      background: #25D366;
+      color: white;
+    }
+    .btn-wa:hover {
+      background: #20b859;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(37,211,102,0.3);
+    }
+
+    /* desktop navigation links */
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      margin-left: 10px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--dark);
+      transition: 0.2s;
+      font-size: 1rem;
+      position: relative;
+      padding: 4px 0;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* mobile adjustments */
+    @media (max-width: 1000px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-right {
+        justify-content: space-between;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+    }
+    @media (max-width: 600px) {
+      .contact-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn-call, .btn-wa {
+        justify-content: center;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+    }
+
+    /* ===== REFINED CONTACT PAGE ===== */
+    .contact-section {
+      background: white;
+      border-radius: 60px;
+      box-shadow: var(--shadow);
+      padding: 50px;
+      margin: 40px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-info {
+      background: var(--primary-soft);
+      border-radius: 40px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: white;
+      padding: 18px 25px;
+      border-radius: 50px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.02);
+      transition: 0.2s;
+    }
+    .info-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 10px 20px rgba(46,125,50,0.15);
+    }
+    .info-item i {
+      font-size: 1.6rem;
+      color: var(--primary);
+      width: 40px;
+      text-align: center;
+    }
+    .info-item p {
+      font-weight: 500;
+    }
+
+    .map-container {
+      border-radius: 30px;
+      overflow: hidden;
+      height: 240px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      margin-top: 10px;
+    }
+
+    .enquiry-form {
+      background: white;
+      border-radius: 40px;
+      padding: 40px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+      border: 1px solid #eef2f6;
+    }
+    .enquiry-form h3 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: var(--dark);
+      border-left: 6px solid var(--primary);
+      padding-left: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 16px 25px;
+      border: 2px solid #edf2f7;
+      border-radius: 60px;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: #fafdff;
+    }
+    .form-group textarea {
+      border-radius: 30px;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(46,125,50,0.1);
+      background: white;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 10px 20px rgba(46,125,50,0.3);
+      width: 100%;
+      justify-content: center;
+    }
+    .submit-btn:hover {
+      background: #1f5a22;
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px rgba(46,125,50,0.4);
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-section {
+        padding: 30px;
+      }
+    }
+
+    /* keep all previous styles (hero, product cards, gallery etc) - they remain untouched */
+    /* (the earlier styles from previous answer are included below, just continuing) */
+
+    /* ===== RETAIN ALL ORIGINAL STYLES FROM PREVIOUS ANSWER ===== */
+    .hero { background: linear-gradient(135deg, #ffffff 0%, #f1f8f1 100%); padding: 50px 0 80px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -30%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(46,125,50,0.05) 0%, transparent 70%); border-radius: 50%; animation: pulseGlow 8s infinite alternate; }
+    @keyframes pulseGlow { 0% { transform: scale(1); opacity: 0.3; } 100% { transform: scale(1.5); opacity: 0.1; } }
+    .hero-grid { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; position: relative; z-index: 2; }
+    .hero-content { flex: 1 1 400px; }
+    .hero-content h2 { font-size: 3rem; font-weight: 700; color: var(--dark); line-height: 1.2; margin-bottom: 20px; animation: slideInLeft 1s ease; }
+    .hero-content h2 span { color: var(--primary); background: linear-gradient(145deg, #2E7D32, #4caf50); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc { font-size: 1.2rem; color: #4a5a6a; margin-bottom: 30px; animation: slideInLeft 1.1s ease; }
+    .service-floating { display: flex; flex-wrap: wrap; gap: 15px; margin: 30px 0; animation: fadeInUp 1.3s ease; }
+    .service-floating span { background: white; border-radius: 50px; padding: 10px 22px; font-weight: 500; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid rgba(46,125,50,0.2); display: inline-flex; align-items: center; gap: 10px; transition: 0.2s; }
+    .service-floating span i { color: var(--primary); }
+    .service-floating span:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+    .service-floating span:hover i { color: white; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px; }
+    .btn-large { padding: 16px 35px; border-radius: 60px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; transition: all 0.4s; font-size: 1.1rem; }
+    .btn-green { background: var(--primary); color: white; box-shadow: 0 15px 25px -8px rgba(46,125,50,0.5); }
+    .btn-green:hover { background: #1f5a22; transform: translateY(-6px) scale(1.02); }
+    .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: white; }
+    .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-6px); }
+    .hero-image { flex: 1 1 300px; text-align: center; }
+    .hero-image img { max-width: 100%; width: 400px; border-radius: 40px; box-shadow: 25px 25px 40px -15px rgba(0,0,0,0.3); animation: float 5s infinite ease-in-out; border: 5px solid white; }
+    @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(1deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+    @keyframes slideInLeft { 0% { opacity: 0; transform: translateX(-40px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+
+    .section { padding: 90px 0; scroll-margin-top: 90px; }
+    .section-title { font-size: 2.7rem; color: var(--dark); margin-bottom: 20px; border-left: 10px solid var(--primary); padding-left: 30px; }
+    .section-sub { color: #4a5a6a; margin-bottom: 50px; font-size: 1.2rem; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+    .product-card { background: white; border-radius: 40px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.4s; border: 1px solid rgba(0,0,0,0.03); }
+    .product-card:hover { transform: translateY(-15px) scale(1.01); box-shadow: 0 30px 40px -15px rgba(46,125,50,0.3); }
+    .card-img { height: 200px; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s; }
+    .product-card:hover .card-img img { transform: scale(1.15); }
+    .card-content { padding: 25px; }
+    .card-content h3 { font-size: 1.8rem; margin-bottom: 15px; color: var(--primary); }
+    .card-content ul { list-style: none; }
+    .card-content li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 8px; }
+    .card-content li i { color: var(--primary); width: 20px; }
+
+    .gallery-container { background: white; border-radius: 60px; padding: 40px; box-shadow: var(--shadow); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; transition: all 0.5s; }
+    .gallery-item { aspect-ratio: 1/1; border-radius: 30px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); cursor: pointer; transition: 0.4s; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; display: block; }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 25px 35px -10px rgba(46,125,50,0.4); }
+    .gallery-item:hover img { transform: scale(1.1); }
+    .gallery-item.hidden { display: none; }
+    .view-more-btn { display: inline-block; margin-top: 40px; padding: 16px 40px; background: var(--primary); color: white; border: none; border-radius: 60px; font-size: 1.2rem; font-weight: 600; cursor: pointer; transition: 0.3s; box-shadow: 0 10px 20px rgba(46,125,50,0.3); }
+    .view-more-btn:hover { background: #1f5a22; transform: translateY(-5px); box-shadow: 0 20px 30px rgba(46,125,50,0.4); }
+
+    .about-card { background: white; border-radius: 60px; padding: 50px; box-shadow: var(--shadow); display: flex; gap: 40px; flex-wrap: wrap; }
+    .about-text { flex: 2; min-width: 280px; }
+    .stats { flex: 1; background: linear-gradient(145deg, #2E7D32, #1f5a22); border-radius: 50px; padding: 40px; color: white; }
+    .stat-item { margin: 30px 0; }
+    .stat-number { font-size: 3rem; font-weight: 700; }
+
+    .footer { background: var(--dark); color: #ddd; padding: 60px 0 20px; border-top: 5px solid var(--primary); }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 40px; }
+    .footer a { color: #bbb; transition: 0.2s; text-decoration: none; }
+    .footer a:hover { color: white; padding-left: 5px; }
+    .copyright { border-top: 1px solid #3a4a5a; padding-top: 30px; margin-top: 40px; text-align: center; }
+
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 500px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- REFINED NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo-area">
+        <img src="logo.png" alt="SAJ Enterprises" class="logo-img" onerror="this.src='https://via.placeholder.com/68x68/2E7D32/ffffff?text=SAJ'">
+        <div class="logo-text">
+          <h1>SAJ ENTERPRISES</h1>
+          <span><i class="fas fa-industry"></i> Sales & Services</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="contact-buttons">
+          <a href="tel:9359663830" class="btn-call"><i class="fas fa-phone-alt"></i> 9359663830</a>
+          <a href="https://wa.me/919359663830" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+        <div class="nav-links">
+          <a href="#home" class="active">Home</a>
+          <a href="#about">About</a>
+          <a href="#products">Products</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME SECTION (unchanged) -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h2 data-aos="fade-right">Reliable <span>Industrial</span><br>Sales & Service Partner</h2>
+        <p class="hero-desc" data-aos="fade-right" data-aos-delay="100">Traction batteries • MHE • Dock levelers • Racking • Scrap purchase – Pune's trusted name since 2021.</p>
+        <div class="service-floating" data-aos="fade-up" data-aos-delay="200">
+          <span><i class="fas fa-battery-full"></i> Batteries</span>
+          <span><i class="fas fa-truck"></i> MHE & HPT</span>
+          <span><i class="fas fa-dock"></i> Dock Levelers</span>
+          <span><i class="fas fa-warehouse"></i> Racking</span>
+          <span><i class="fas fa-charging-station"></i> Inverter</span>
+          <span><i class="fas fa-recycle"></i> Scrap</span>
+        </div>
+        <div class="cta-group" data-aos="fade-up" data-aos-delay="300">
+          <a href="tel:9359663830" class="btn-large btn-green"><i class="fas fa-phone-alt"></i> Call Now</a>
+          <a href="https://wa.me/919359663830" target="_blank" class="btn-large btn-green" style="background:#25D366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="#contact" class="btn-large btn-outline"><i class="fas fa-envelope"></i> Enquiry</a>
+        </div>
+      </div>
+      <div class="hero-image" data-aos="fade-left" data-aos-delay="200">
+        <img src="saj (1).jpeg" alt="SAJ industrial services" onerror="this.src='https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=400&auto=format&fit=crop'">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US (unchanged) -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-right">About Us</h2>
+      <div class="about-card" data-aos="zoom-in-up">
+        <div class="about-text">
+          <p style="font-size:1.3rem; margin-bottom:20px;">Founded in 2021, SAJ Enterprises has quickly become a reliable partner for industrial sales, services, and maintenance across Pune & nearby industrial regions.</p>
+          <p>We focus on <strong>quality products, reliable service, and strong after-sales support</strong>. Our team understands the urgency of material handling and power solutions, ensuring minimal downtime for warehouses, manufacturing plants, and logistics hubs.</p>
+          <div style="margin-top:30px; display:flex; gap:15px; flex-wrap:wrap;">
+            <span style="background:var(--primary-soft); padding:8px 20px; border-radius:50px;"><i class="fas fa-check-circle" style="color:var(--primary)"></i> Traction & UPS experts</span>
+            <span style="background:var(--primary-soft); padding:8px 20px; border-radius:50px;"><i class="fas fa-check-circle" style="color:var(--primary)"></i> MHE & Forklift specialists</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat-item"><span class="stat-number">70+</span><br>Industrial clients</div>
+          <div class="stat-item"><span class="stat-number">24/7</span><br>Service support</div>
+          <div class="stat-item"><span class="stat-number">∞</span><br>After-sales commitment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS (unchanged, with images) -->
+  <section id="products" class="section" style="background:#f9fbfd;">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-right">Products & Services</h2>
+      <p class="section-sub" data-aos="fade-right" data-aos-delay="50">Complete range for warehouses & industrial needs.</p>
+      <div class="product-grid">
+        <div class="product-card" data-aos="flip-left" data-aos-delay="100"><div class="card-img"><img src="saj (2).jpeg" alt="Batteries" onerror="this.src='https://images.unsplash.com/photo-1629654291663-25a69c18f83f?w=400&auto=format&fit=crop'"></div><div class="card-content"><h3><i class="fas fa-battery-full"></i> Batteries</h3><ul><li>Traction Batteries & Cells</li><li>UPS 12V 7-200Ah / 2V Cells</li><li>2/4 Wheeler, Inverter, Solar</li><li>Genset & Fire Engine</li></ul></div></div>
+        <div class="product-card" data-aos="flip-left" data-aos-delay="150"><div class="card-img"><img src="saj (3).jpeg" alt="MHE" onerror="this.src='https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=400&auto=format&fit=crop'"></div><div class="card-content"><h3><i class="fas fa- forklift"></i> MHE & HPT</h3><ul><li>Diesel / Electric Forklift</li><li>Stacker, BOPT, Reach Truck</li><li>Hand Pallet Trolley</li><li>Spare parts</li></ul></div></div>
+        <div class="product-card" data-aos="flip-left" data-aos-delay="200"><div class="card-img"><img src="saj (4).jpeg" alt="Dock Levelers" onerror="this.src='https://images.unsplash.com/photo-1587293852726-70cd3da5f9a7?w=400&auto=format&fit=crop'"></div><div class="card-content"><h3><i class="fas fa-dock"></i> Dock Levelers</h3><ul><li>Repair & maintenance</li><li>5 Ton / 10 Ton capacity</li><li>Installation & service</li></ul></div></div>
+        <div class="product-card" data-aos="flip-left" data-aos-delay="250"><div class="card-img"><img src="saj (5).jpeg" alt="Racking" onerror="this.src='https://images.unsplash.com/photo-1586528116311-8431bi?w=400&auto=format&fit=crop'"></div><div class="card-content"><h3><i class="fas fa-pallet"></i> Industrial Racking</h3><ul><li>Warehouse & cold storage</li><li>Installation / dismantling</li><li>Shifting services</li></ul></div></div>
+        <div class="product-card" data-aos="flip-left" data-aos-delay="300"><div class="card-img"><img src="saj (6).jpeg" alt="Inverter" onerror="this.src='https://images.unsplash.com/photo-1628563694622-5a76957fd09c?w=400&auto=format&fit=crop'"></div><div class="card-content"><h3><i class="fas fa-charging-station"></i> Inverter & Charger</h3><ul><li>Luminous, Microtek, Exide</li><li>MHE chargers (SMPS/transformer)</li><li>Genset chargers, parts</li></ul></div></div>
+        <div class="product-card" data-aos="flip-left" data-aos-delay="350"><div class="card-img"><img src="saj (7).jpeg" alt="Scrap" onerror="this.src='https://images.unsplash.com/photo-1611288828789-5ab1a6865f6d?w=400&auto=format&fit=crop'"></div><div class="card-content"><h3><i class="fas fa-recycle"></i> Scrap Battery</h3><ul><li>Traction / automotive scrap</li><li>Industrial battery scrap</li><li>Free pickup</li></ul></div></div>
+        <div class="product-card" data-aos="flip-left" data-aos-delay="400"><div class="card-img"><img src="saj (8).jpeg" alt="Services" onerror="this.src='https://images.unsplash.com/photo-1581092918056-0c4c3acd5cf9?w=400&auto=format&fit=crop'"></div><div class="card-content"><h3><i class="fas fa-tools"></i> SAJ Services</h3><ul><li>Traction battery repair/wash</li><li>Deep discharge charging</li><li>Cell replacement, AMC</li><li>Charger repair work</li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY (first 6, view more) -->
+  <section id="gallery" class="section">
+    <div class="container gallery-container">
+      <h2 class="section-title" data-aos="fade-right">Work Gallery</h2>
+      <p class="section-sub" data-aos="fade-right" data-aos-delay="50">We have 69+ photos – here are a few</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <div style="text-align: center;">
+        <button class="view-more-btn" id="viewMoreBtn" onclick="revealAll()"><i class="fas fa-images"></i> View More Photos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFINED CONTACT PAGE -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-right">Contact & Enquiry</h2>
+      <div class="contact-section" data-aos="zoom-in">
+        <div class="contact-grid">
+          <!-- left: contact info blocks -->
+          <div class="contact-info">
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i> <p><strong>Sr. No. 3, Kamal Nagar, Near Kurkute Hospital, Wadgaon Sheri, Pune – 411014</strong></p></div>
+            <div class="info-item"><i class="fas fa-phone-alt"></i> <p><strong>Parimal:</strong> 9359663830 / 7720052088 <br><strong>Rahul:</strong> 8888551919</p></div>
+            <div class="info-item"><i class="fas fa-envelope"></i> <p>sajenterprises2021@gmail.com</p></div>
+            <div class="info-item"><i class="fab fa-whatsapp"></i> <p><a href="https://wa.me/919359663830" target="_blank" style="color:var(--primary); font-weight:600;">Chat on WhatsApp</a></p></div>
+            <div class="map-container">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.456789!2d73.915228!3d18.558308!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c0f5e2f99b8b%3A0xa1b2c3d4e5f6a7b8!2sWadgaon%20Sheri%2C%20Pune!5e0!3m2!1sen!2sin!4v1650000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+          <!-- right: enquiry form -->
+          <div class="enquiry-form">
+            <h3>Send Enquiry</h3>
+            <form id="enquiryForm">
+              <div class="form-group"><input type="text" placeholder="Your Name" required></div>
+              <div class="form-group"><input type="tel" placeholder="Mobile Number" required></div>
+              <div class="form-group"><input type="email" placeholder="Email Address"></div>
+              <div class="form-group"><textarea rows="4" placeholder="Your message..."></textarea></div>
+              <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (unchanged) -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><h4 style="color:white;">SAJ ENTERPRISES</h4><p><i class="fas fa-map-pin"></i> Pune – 411014</p><p><i class="fas fa-phone"></i> 9359663830</p><p><i class="fas fa-envelope"></i> sajenterprises2021@gmail.com</p></div>
+      <div><h4 style="color:white;">Quick links</h4><p><a href="#home">Home</a></p><p><a href="#about">About</a></p><p><a href="#products">Products</a></p><p><a href="#gallery">Gallery</a></p><p><a href="#contact">Contact</a></p></div>
+      <div><h4 style="color:white;">Services</h4><p>Batteries / UPS</p><p>MHE & Forklift</p><p>Dock Levelers</p><p>Racking system</p><p>Scrap purchase</p></div>
+    </div>
+    <div class="container copyright">© SAJ Enterprises – All Rights Reserved. 7 Days a week</div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true, offset: 50 });
+
+    // gallery generation
+    const gallery = document.getElementById('galleryGrid');
+    for (let i = 1; i <= 69; i++) {
+      const item = document.createElement('div');
+      item.className = 'gallery-item' + (i > 6 ? ' hidden' : '');
+      const img = document.createElement('img');
+      img.src = `saj (${i}).jpeg`;
+      img.alt = `SAJ work ${i}`;
+      img.onerror = function(e) { e.target.onerror = null; e.target.src = 'https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=300&auto=format&fit=crop'; };
+      item.appendChild(img);
+      gallery.appendChild(item);
+    }
+
+    window.revealAll = function() {
+      document.querySelectorAll('.gallery-item.hidden').forEach(el => el.classList.remove('hidden'));
+      document.getElementById('viewMoreBtn').style.display = 'none';
+    };
+
+    document.getElementById('enquiryForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you! We will contact you soon.');
+    });
+
+    // smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
